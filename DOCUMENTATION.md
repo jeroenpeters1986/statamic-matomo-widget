@@ -28,3 +28,7 @@ e.g:
 ],
 ```
 
+## Compatibility
+This widget is compatible with Statamic v3.3 until v6. There is no constraint
+on the Statamic version upon install, so you can install it on any Statamic v3.3+ version,
+also for future versions. If you encounter any issues, please create an issue on GitHub.

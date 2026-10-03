@@ -3,7 +3,7 @@
 # Matomo Widget for Statamic
 
 <!-- statamic:hide -->
-![Statamic 3.3+](https://img.shields.io/badge/Statamic-3.3+-FF269E?style=for-the-badge&link=https://statamic.com)
+![Statamic 3.3+](https://img.shields.io/badge/Statamic-3.3+%20(v4,%20v5,%20v6)-FF269E?style=for-the-badge&link=https://statamic.com)
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/jeroenpeters1986/statamic-matomo-widget.svg?style=for-the-badge)](https://packagist.org/packages/jeroenpeters1986/statamic-matomo-widget)
 [![Number of downloads](https://img.shields.io/packagist/dt/jeroenpeters1986/statamic-matomo-widget.svg?style=for-the-badge)](https://packagist.org/packages/jeroenpeters1986/statamic-matomo-widget)
 <!-- /statamic:hide -->
@@ -76,8 +76,8 @@ access their stats.
 
 ### Requirements
 - PHP 7.4 or 8.0
-- Laravel 7 or 8
-- Statamic 3.3+ (also includes Statamic v4 and v5)
+- Laravel 7+ (this will likely be a constraint from Statamic itself)
+- Statamic 3.3+ (also includes Statamic v4, v5, v6)
 
 I chose not to enforce these requirements in the composer.json, as it will probably stay compatible with newer versions of Statamic.
 
