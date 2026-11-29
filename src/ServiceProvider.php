@@ -7,10 +7,16 @@ use Jeroenpeters1986\MatomoWidget\Widgets\MatomoWidget;
 
 class ServiceProvider extends AddonServiceProvider
 {
-    protected $viewNamespace = 'jeroenpeters1986';
-
     protected $widgets = [
-        MatomoWidget::class
+        MatomoWidget::class,
+    ];
+
+    protected $vite = [
+        'input' => [
+            'resources/js/addon.js',
+            'resources/css/addon.css',
+        ],
+        'publicDirectory' => 'resources/dist',
     ];
 
     public function bootAddon()

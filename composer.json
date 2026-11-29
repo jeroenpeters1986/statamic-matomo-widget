@@ -4,9 +4,27 @@
   "keywords": ["statamic", "matomo", "analytics", "widget", "piwik"],
   "homepage": "https://jeroenpeters.dev/english/software-projects",
   "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "statamic/cms": "^6.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^10.0|^11.0",
+    "phpunit/phpunit": "^11.0|^12.0"
+  },
   "autoload": {
     "psr-4": {
       "Jeroenpeters1986\\MatomoWidget\\": "src"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Jeroenpeters1986\\MatomoWidget\\Tests\\": "tests"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "pixelfear/composer-dist-plugin": true
     }
   },
   "authors": [
