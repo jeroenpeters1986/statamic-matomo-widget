@@ -176,28 +176,25 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-    <Widget :title="title" icon="chart-increase" :href="dashboardUrl || undefined">
+    <Widget :title="title" icon="chart-monitoring-indicator" :href="dashboardUrl || undefined">
         <div class="p-4">
             <Alert
                 v-if="!configured"
                 variant="warning"
                 heading="Matomo is not configured"
                 text="Set MATOMO_URL, MATOMO_SITE_ID, and MATOMO_API_TOKEN in your .env file to display statistics."
-                :live="false"
             />
             <Alert
                 v-else-if="error"
                 variant="error"
                 heading="Unable to load Matomo statistics"
                 :text="error"
-                :live="false"
             />
             <Alert
                 v-else-if="!hasData"
                 variant="default"
                 heading="No statistics available"
                 text="Matomo returned no data for the selected date range."
-                :live="false"
             />
             <div v-else :style="{ height: `${normalizedHeight}px` }" class="relative w-full">
                 <canvas ref="canvasRef" role="img" :aria-label="`${title} chart`" />

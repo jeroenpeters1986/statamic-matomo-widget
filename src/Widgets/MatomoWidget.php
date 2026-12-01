@@ -2,10 +2,10 @@
 
 namespace Jeroenpeters1986\MatomoWidget\Widgets;
 
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use Statamic\Support\VueComponent;
 use Statamic\Widgets\Widget;
 
 class MatomoWidget extends Widget
@@ -38,7 +38,7 @@ class MatomoWidget extends Widget
         ];
 
         if (! $this->isConfigured($url, $token, $siteId)) {
-            return VueComponent::render('MatomoWidget', array_merge($baseProps, [
+            return $this->renderVueComponent('MatomoWidget', array_merge($baseProps, [
                 'configured' => false,
                 'dashboardUrl' => null,
                 'stats' => [],
@@ -55,7 +55,7 @@ class MatomoWidget extends Widget
                 ? Cache::remember($cacheKey, now()->addMinutes($cacheMinutes), fn () => $this->fetchMatomoData($url, $siteId, $token, $days))
                 : $this->fetchMatomoData($url, $siteId, $token, $days);
 
-            return VueComponent::render('MatomoWidget', array_merge($baseProps, [
+            return $this->renderVueComponent('MatomoWidget', array_merge($baseProps, [
                 'configured' => true,
                 'dashboardUrl' => $dashboardUrl,
                 'stats' => $stats,
@@ -67,7 +67,7 @@ class MatomoWidget extends Widget
                 'message' => $e->getMessage(),
             ]);
 
-            return VueComponent::render('MatomoWidget', array_merge($baseProps, [
+            return $this->renderVueComponent('MatomoWidget', array_merge($baseProps, [
                 'configured' => true,
                 'dashboardUrl' => $dashboardUrl,
                 'stats' => [],
@@ -79,13 +79,22 @@ class MatomoWidget extends Widget
                 'exception' => $e::class,
             ]);
 
-            return VueComponent::render('MatomoWidget', array_merge($baseProps, [
+            return $this->renderVueComponent('MatomoWidget', array_merge($baseProps, [
                 'configured' => true,
                 'dashboardUrl' => $dashboardUrl,
                 'stats' => [],
                 'error' => 'Unable to load Matomo statistics.',
             ]));
         }
+    }
+
+    private function renderVueComponent(string $name, array $props): Arrayable
+    {
+        if (class_exists(\Statamic\Support\VueComponent::class)) {
+            return \Statamic\Support\VueComponent::render($name, $props);
+        }
+
+        return \Statamic\Widgets\VueComponent::render($name, $props);
     }
 
     private function isConfigured(string $url, string $token, int $siteId): bool

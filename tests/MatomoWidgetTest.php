@@ -2,11 +2,11 @@
 
 namespace Jeroenpeters1986\MatomoWidget\Tests;
 
+use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Jeroenpeters1986\MatomoWidget\Widgets\MatomoWidget;
-use Statamic\Support\VueComponent;
 use Statamic\Widgets\Loader;
 
 class MatomoWidgetTest extends TestCase
@@ -28,7 +28,7 @@ class MatomoWidgetTest extends TestCase
 
         $component = (new MatomoWidget)->component();
 
-        $this->assertInstanceOf(VueComponent::class, $component);
+        $this->assertInstanceOf(Arrayable::class, $component);
 
         $payload = $component->toArray();
 

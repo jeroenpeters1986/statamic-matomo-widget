@@ -87,9 +87,12 @@ This creates `config/statamic/matomo_widget.php` where you can customize default
 ## Building assets (for contributors)
 
 ```bash
+composer install   # installs statamic/cms 6.23+ needed for the @statamic/cms npm package
 npm install
 npm run build
 ```
+
+The compiled assets in `resources/dist/` are shipped with the package and run on any Statamic 6 version (6.0+); the 6.23+ requirement only applies to building the frontend locally.
 
 ## Support
 I love to share with the community. Nevertheless, coding/learning/updating takes a lot of work, time and effort.
