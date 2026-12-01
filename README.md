@@ -3,20 +3,34 @@
 # Matomo Widget for Statamic
 
 <!-- statamic:hide -->
-![Statamic 3.3+](https://img.shields.io/badge/Statamic-3.3+-FF269E?style=for-the-badge&link=https://statamic.com)
+![Statamic 6.0+](https://img.shields.io/badge/Statamic-6.0+-FF269E?style=for-the-badge&link=https://statamic.com)
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/jeroenpeters1986/statamic-matomo-widget.svg?style=for-the-badge)](https://packagist.org/packages/jeroenpeters1986/statamic-matomo-widget)
 [![Number of downloads](https://img.shields.io/packagist/dt/jeroenpeters1986/statamic-matomo-widget.svg?style=for-the-badge)](https://packagist.org/packages/jeroenpeters1986/statamic-matomo-widget)
 <!-- /statamic:hide -->
 
+## Requirements
+
+- PHP 8.3+
+- Statamic 6.0+
+
+> **Using Statamic 3.3, 4, or 5?** Stay on the `1.x` release (`composer require jeroenpeters1986/statamic-matomo-widget:^1.0`). Version `2.x` targets Statamic 6's Vue 3 / Vite Control Panel.
+
 ## Installation
 
-Install via the Control Panel or via composer
+Install via the Control Panel or via Composer:
 
 ```bash
 composer require jeroenpeters1986/statamic-matomo-widget
 ```
 
-## Add environment variables
+If assets are not automatically published during installation, publish the compiled widget assets with:
+
+```bash
+php artisan vendor:publish --tag=statamic-matomo-widget --force
+```
+
+## Environment variables
+
 Add the following to your `.env` file:
 
 ```dotenv
@@ -25,35 +39,76 @@ MATOMO_SITE_ID=1
 MATOMO_API_TOKEN=your-token-auth
 ```
 
+Optional environment variables:
+
+```dotenv
+MATOMO_CACHE_MINUTES=5
+MATOMO_WIDGET_TITLE="Matomo Statistics"
+MATOMO_WIDGET_DAYS=30
+```
+
 ## Enable Widget
 
-Add widget to control panel configuration `config/statamic/cp.php` file.
+Add the widget to your Control Panel configuration in `config/statamic/cp.php`:
 
-e.g:
 ```php
-[
-	'type' => 'matomo',
-	'width' => 50,
+'widgets' => [
+    [
+        'type' => 'matomo',
+        'width' => 50,
+    ],
 ],
 ```
 
-## Do your own customizations
-You can publish the config file with the following command:
+You can also override widget options per dashboard entry:
+
+```php
+[
+    'type' => 'matomo',
+    'width' => 50,
+    'title' => 'Matomo Statistics',
+    'chart_type' => 'line', // 'line' or 'bar'
+    'chart_height' => 300,
+    'days' => 30,
+    'metrics' => ['nb_visits', 'nb_actions'],
+],
+```
+
+## Customizing configuration
+
+You can publish the config file with:
 
 ```bash
-php artisan vendor:publish --tag=statamic-matomo-widget
+php artisan vendor:publish --tag=matomo-widget-config
 ```
-This will create a `config/statamic-matomo-widget.php` file where you can customize the widget.
 
+This creates `config/statamic/matomo_widget.php` where you can customize defaults for `url`, `site_id`, `token`, `cache_minutes`, and `widget` (`title`, `days`, `metrics`, `chart_type`, `chart_height`).
+
+## Building assets (for contributors)
+
+```bash
+composer install   # installs statamic/cms 6.23+ needed for the @statamic/cms npm package
+npm install
+npm run build
+```
+
+The compiled assets in `resources/dist/` are shipped with the package and run on any Statamic 6 version (6.0+); the 6.23+ requirement only applies to building the frontend locally.
 
 ## Support
 I love to share with the community. Nevertheless, coding/learning/updating takes a lot of work, time and effort.
-You can contact me through my personal site https://jeroenpeters.com/contact, or if you have any issues with 
+You can contact me through my personal site https://jeroenpeters.dev/contact, or if you have any issues with
 this package, please create an issue on GitHub.
 
 If you like my software, feel free to [buy me a coffee or two with Ko-Fi](https://ko-fi.com/jeroenpeters)
 
 ## Changelog
+
+### 2.0.0
+- Added Statamic 6 support (Vue 3 `<Widget>` component, Vite build, locally bundled Chart.js)
+- Enforced PHP `^8.3` and Statamic `^6.0` constraints in `composer.json`
+- Fixed caching duration (minutes instead of seconds) and per-site/date cache keys
+- Wired `widget.metrics`, `widget.chart_height`, `widget.days`, and `widget.title` configuration options
+- Improved unconfigured and API error states without exposing credentials or raw responses
 
 ### 1.0.2
 Updated docs, reverted the viewNamespace, merged config
@@ -71,13 +126,6 @@ This plugin is published under the MIT license.
 
 ### Disclaimer
 This add-on is not affiliated, associated, authorized, endorsed by, or in any way officially connected with
-Matomo / Piwiki, or any of its subsidiaries or its affiliates. This add-on merely enables users to easily 
+Matomo / Piwik, or any of its subsidiaries or its affiliates. This add-on merely enables users to easily
 access their stats.
-
-### Requirements
-- PHP 7.4 or 8.0
-- Laravel 7 or 8
-- Statamic 3.3+ (also includes Statamic v4 and v5)
-
-I chose not to enforce these requirements in the composer.json, as it will probably stay compatible with newer versions of Statamic.
 
